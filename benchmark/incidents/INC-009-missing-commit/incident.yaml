@@ -1,0 +1,20 @@
+id: INC-009
+title: Newly created tickets disappear or are invisible to workers
+service: helpdesk
+severity: high
+category: sql_query
+answerable: true
+issue: |
+  POST /tickets returns 201 with an id, but the assignment worker (separate process)
+  logs "ticket not found" for that id. If the API pod restarts, the tickets are gone
+  entirely. Closing tickets works fine.
+stacktrace: |
+  WARNING worker.assign: ticket not found id=4182
+  WARNING worker.assign: ticket not found id=4183
+ground_truth:
+  file: helpdesk/store.py
+  anchor: "cur = conn.execute(\"INSERT INTO tickets (title) VALUES (?)\", (title,))"
+  explanation: >-
+    create_ticket opens an implicit transaction with the INSERT but never commits, so
+    other connections cannot see the row and it is rolled back when the connection
+    closes.

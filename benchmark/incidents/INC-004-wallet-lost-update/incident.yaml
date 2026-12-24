@@ -1,0 +1,18 @@
+id: INC-004
+title: Concurrent payouts debit the wallet only once
+service: payouts
+severity: critical
+category: async_concurrency
+answerable: true
+issue: |
+  A batch of 10 payouts of 10 EUR each was sent for a wallet holding 100 EUR. All 10
+  transfers left the bank, but the wallet balance afterwards was 90 EUR instead of 0.
+  It only reproduces when payouts are processed concurrently. Sequential runs are fine.
+stacktrace: ""
+ground_truth:
+  file: wallet/account.py
+  anchor: "self.balance = current - amount"
+  explanation: >-
+    withdraw reads the balance, awaits an I/O call, then writes back a value derived
+    from the stale read. Concurrent coroutines interleave at the await and overwrite
+    each other (lost update). The read-modify-write must be guarded by an asyncio.Lock.

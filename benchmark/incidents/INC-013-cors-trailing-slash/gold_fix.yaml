@@ -1,0 +1,3 @@
+- file: web/settings.py
+  old: "\"https://app.example.com/\","
+  new: "\"https://app.example.com\","

@@ -1,0 +1,3 @@
+- file: orders/checkout.py
+  old: "asyncio.create_task(store.send_receipt(order))"
+  new: "await store.send_receipt(order)"

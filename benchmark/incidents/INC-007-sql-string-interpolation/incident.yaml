@@ -1,0 +1,22 @@
+id: INC-007
+title: Customer report crashes for cities containing an apostrophe
+service: reporting
+severity: high
+category: sql_query
+answerable: true
+issue: |
+  GET /reports/customers?city=L'Hospitalet returns 500. Security also flagged that the
+  same endpoint returns every customer when the city parameter is x' OR '1'='1.
+stacktrace: |
+  Traceback (most recent call last):
+    File "reports/api.py", line 22, in customers
+      names = customers_by_city(conn, city)
+    File "reports/queries.py", line 7, in customers_by_city
+      rows = conn.execute(
+  sqlite3.OperationalError: near "Hospitalet": syntax error
+ground_truth:
+  file: reports/queries.py
+  anchor: "f\"SELECT name FROM customers WHERE city = '{city}' ORDER BY name\""
+  explanation: >-
+    User input is interpolated into the SQL string with an f-string, which breaks on
+    quotes and allows SQL injection. It must be passed as a bound parameter.

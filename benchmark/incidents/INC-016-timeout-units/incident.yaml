@@ -1,0 +1,18 @@
+id: INC-016
+title: Order page hangs for over an hour when the shipping partner is down
+service: orders-api
+severity: high
+category: env_config
+answerable: true
+issue: |
+  The shipping partner had an outage. Our order detail page did not fail fast; worker
+  threads were stuck for more than an hour and the pool was exhausted. Configuration
+  sets HTTP_TIMEOUT_MS=5000, which should cap each call at 5 seconds.
+stacktrace: |
+  WARNING gunicorn: worker timeout pid=88 (waited 4980s on shipping.partner.example)
+ground_truth:
+  file: integrations/shipping.py
+  anchor: "timeout=http_timeout_ms(),"
+  explanation: >-
+    The millisecond value from configuration is passed straight to a transport that
+    expects seconds, so a 5000 ms timeout becomes 5000 seconds. Divide by 1000.

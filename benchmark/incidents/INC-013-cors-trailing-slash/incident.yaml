@@ -1,0 +1,21 @@
+id: INC-013
+title: Production frontend blocked by CORS while localhost works
+service: web-api
+severity: high
+category: cors_config
+answerable: true
+issue: |
+  After moving CORS origins into settings.py, the production frontend at
+  https://app.example.com gets "No 'Access-Control-Allow-Origin' header is present on
+  the requested resource" for every call. The same build works from localhost:5173.
+stacktrace: |
+  Access to fetch at 'https://api.example.com/health' from origin 'https://app.example.com'
+  has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on
+  the requested resource.
+ground_truth:
+  file: web/settings.py
+  anchor: "\"https://app.example.com/\","
+  explanation: >-
+    Browsers send the Origin header without a trailing slash. The configured origin
+    "https://app.example.com/" never matches it exactly, so the middleware omits the
+    CORS headers.

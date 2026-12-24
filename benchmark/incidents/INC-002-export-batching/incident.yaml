@@ -1,0 +1,17 @@
+id: INC-002
+title: Nightly warehouse export silently drops the last row
+service: export-worker
+severity: high
+category: off_by_one
+answerable: true
+issue: |
+  Finance reconciliation flagged that the warehouse has 100 rows for a day where the
+  export job logged 101 source rows. It only happens on some days. The export job
+  exits successfully and the uploader reports no errors. Batch size is 50.
+stacktrace: ""
+ground_truth:
+  file: jobs/batcher.py
+  anchor: "range(0, len(rows) - 1, size)"
+  explanation: >-
+    The loop stops one element early, so when the row count is one more than a
+    multiple of the batch size the final single-row batch is never produced.

@@ -1,0 +1,23 @@
+id: INC-010
+title: Invoice page fails with KeyError after invoicing v2 rollout
+service: billing-api
+severity: critical
+category: schema_mismatch
+answerable: true
+issue: |
+  Since the invoicing team switched us to their v2 API this morning, every request to
+  GET /billing/invoices/{id} fails. Their changelog mentions "monetary fields are now
+  integers in minor units".
+stacktrace: |
+  Traceback (most recent call last):
+    File "billing/service.py", line 6, in get_invoice
+      return to_invoice(fetch_invoice_payload(invoice_id))
+    File "billing/mapper.py", line 17, in to_invoice
+      amount=payload["amount"] / 100,
+  KeyError: 'amount'
+ground_truth:
+  file: billing/mapper.py
+  anchor: "amount=payload[\"amount\"] / 100,"
+  explanation: >-
+    The upstream v2 payload renamed `amount` to `amount_cents`; the mapper still reads
+    the old key.

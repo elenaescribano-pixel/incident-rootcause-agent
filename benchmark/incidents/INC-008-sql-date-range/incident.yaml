@@ -1,0 +1,18 @@
+id: INC-008
+title: Monthly revenue dashboard misses payments from the last day
+service: finance-dashboard
+severity: medium
+category: sql_query
+answerable: true
+issue: |
+  March revenue on the dashboard is lower than in the payment provider export. The
+  difference matches exactly the payments captured on March 31st. The query is meant
+  to be inclusive on both ends and the code even uses <=.
+stacktrace: ""
+ground_truth:
+  file: analytics/revenue.py
+  anchor: "\"WHERE created_at >= ? AND created_at <= ?\","
+  explanation: >-
+    created_at stores full timestamps while the bounds are bare dates. As strings,
+    '2026-03-31 18:30:00' > '2026-03-31', so the whole last day is excluded. Compare
+    on date(created_at) or use an exclusive bound of end_date plus one day.

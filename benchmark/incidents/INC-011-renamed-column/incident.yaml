@@ -1,0 +1,22 @@
+id: INC-011
+title: Login fails for all users after migration 0007
+service: accounts
+severity: critical
+category: schema_mismatch
+answerable: true
+issue: |
+  Deploy 2026.11.3 ran migration 0007_rename_email. Immediately afterwards every login
+  attempt returns 500. Rolling back the app (but not the database) did not help.
+stacktrace: |
+  Traceback (most recent call last):
+    File "accounts/views.py", line 40, in login
+      user = find_user_by_email(conn, form.email)
+    File "accounts/lookup.py", line 7, in find_user_by_email
+      row = conn.execute(
+  sqlite3.OperationalError: no such column: email_address
+ground_truth:
+  file: accounts/lookup.py
+  anchor: "\"SELECT id, display_name FROM users WHERE email_address = ?\", (email.lower(),)"
+  explanation: >-
+    The query still references the pre-migration column name `email_address`; the
+    schema now names it `email`.

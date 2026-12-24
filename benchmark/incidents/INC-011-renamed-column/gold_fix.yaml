@@ -1,0 +1,3 @@
+- file: accounts/lookup.py
+  old: "WHERE email_address = ?"
+  new: "WHERE email = ?"

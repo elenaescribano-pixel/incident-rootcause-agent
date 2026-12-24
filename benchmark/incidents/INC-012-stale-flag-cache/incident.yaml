@@ -1,0 +1,19 @@
+id: INC-012
+title: Feature flag changes only take effect after a restart
+service: flags-service
+severity: medium
+category: stale_cache
+answerable: true
+issue: |
+  Ops toggled new_checkout on for tenant acme in the admin panel at 10:02. The admin
+  panel shows it enabled, but the storefront kept serving the old checkout until the
+  pods were restarted at 11:40. Tenants that had never been queried before the change
+  pick it up immediately.
+stacktrace: ""
+ground_truth:
+  file: flags/store.py
+  anchor: "FLAG_STORE.setdefault(tenant_id, {})[flag] = value"
+  explanation: >-
+    get_feature_flags is memoised with lru_cache but set_feature_flag never invalidates
+    it, so tenants already in the cache keep the stale snapshot. The setter must call
+    get_feature_flags.cache_clear() (or the cache must be removed).

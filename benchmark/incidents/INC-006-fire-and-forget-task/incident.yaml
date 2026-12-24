@@ -1,0 +1,18 @@
+id: INC-006
+title: Customers intermittently never receive their order receipt
+service: checkout
+severity: medium
+category: async_concurrency
+answerable: true
+issue: |
+  Support reports that roughly a third of customers never get a receipt email. The
+  order is saved correctly. It is worse in the serverless deployment where the event
+  loop is torn down right after the handler returns. No exceptions are logged.
+stacktrace: ""
+ground_truth:
+  file: orders/checkout.py
+  anchor: "asyncio.create_task(store.send_receipt(order))"
+  explanation: >-
+    The receipt coroutine is scheduled as a fire-and-forget task that nobody awaits or
+    keeps a reference to, so it is cancelled or garbage collected when the handler
+    returns. It should be awaited.

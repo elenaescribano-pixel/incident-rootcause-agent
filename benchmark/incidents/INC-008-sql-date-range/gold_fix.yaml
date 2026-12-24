@@ -1,0 +1,3 @@
+- file: analytics/revenue.py
+  old: "\"WHERE created_at >= ? AND created_at <= ?\","
+  new: "\"WHERE date(created_at) >= ? AND date(created_at) <= ?\","

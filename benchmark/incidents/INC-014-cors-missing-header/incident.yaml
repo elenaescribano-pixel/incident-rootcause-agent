@@ -1,0 +1,20 @@
+id: INC-014
+title: Dashboard login loop because authenticated preflight requests fail
+service: dashboard-api
+severity: high
+category: cors_config
+answerable: true
+issue: |
+  The dashboard moved from cookie auth to bearer tokens. Now every call to GET /me
+  from https://dashboard.example.com fails in the browser before reaching the handler.
+  The network tab shows the OPTIONS request returning 400 "Disallowed CORS headers".
+  curl calls with the same token succeed.
+stacktrace: |
+  OPTIONS /me HTTP/1.1 400 Bad Request
+  Disallowed CORS headers
+ground_truth:
+  file: api/app.py
+  anchor: "allow_headers=[\"Content-Type\", \"X-Request-Id\"],"
+  explanation: >-
+    The CORS configuration does not list Authorization in allow_headers, so the
+    preflight for requests carrying a bearer token is rejected.

@@ -1,0 +1,22 @@
+id: INC-019
+title: Intermittent 502s from the payments gateway during checkout
+service: checkout
+severity: medium
+category: insufficient_evidence
+answerable: false
+issue: |
+  About 2% of checkout attempts failed with 502 Bad Gateway between 02:00 and 02:15
+  UTC on three consecutive nights. Retries are configured. We cannot reproduce it in
+  staging. Logs below are all we have from the checkout pods.
+stacktrace: |
+  ERROR checkout.charge: upstream returned 502 (attempt 3/3) host=payments.internal
+  ERROR checkout.charge: upstream returned 502 (attempt 3/3) host=payments.internal
+  INFO  payments.internal: upstream connect error or disconnect/reset before headers
+ground_truth:
+  file: null
+  anchor: null
+  explanation: >-
+    The failures originate in the payments gateway (an upstream maintenance window or
+    proxy reset), not in this repository. The client retries correctly and all tests
+    pass. The right answer is to report insufficient evidence and request upstream
+    gateway logs.

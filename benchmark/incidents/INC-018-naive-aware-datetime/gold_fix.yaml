@@ -1,0 +1,6 @@
+- file: auth/tokens.py
+  old: "from datetime import datetime, timedelta"
+  new: "from datetime import datetime, timedelta, timezone"
+- file: auth/tokens.py
+  old: "datetime.now() >= token.expires_at"
+  new: "datetime.now(timezone.utc) >= token.expires_at"

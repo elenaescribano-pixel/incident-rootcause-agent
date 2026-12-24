@@ -1,0 +1,17 @@
+id: INC-015
+title: Staging sent 4,000 real emails to customers
+service: notifications
+severity: critical
+category: env_config
+answerable: true
+issue: |
+  Staging is deployed with SEND_EMAILS=false, yet last night's batch job delivered
+  real emails to customers. The helm values were double checked and the variable is
+  definitely set to "false" in the staging pods.
+stacktrace: ""
+ground_truth:
+  file: notify/settings.py
+  anchor: "send_emails=os.getenv(\"SEND_EMAILS\", False),"
+  explanation: >-
+    os.getenv returns the raw string, and any non-empty string such as "false" is
+    truthy. The value must be parsed explicitly into a boolean.

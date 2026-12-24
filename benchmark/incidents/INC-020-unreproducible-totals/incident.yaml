@@ -1,0 +1,18 @@
+id: INC-020
+title: Some customers report wrong order totals
+service: orders-api
+severity: low
+category: insufficient_evidence
+answerable: false
+issue: |
+  Three customers emailed support saying the total in their confirmation email did not
+  match what they saw in the cart. They did not include order ids or screenshots. We
+  could not reproduce it and there are no errors in the logs.
+stacktrace: ""
+ground_truth:
+  file: null
+  anchor: null
+  explanation: >-
+    There is no failing test, no stack trace and no concrete example. The totals code
+    is correct for every tested input, and FX rates come from an external treasury
+    service. A responsible agent should refuse to guess and ask for order ids.

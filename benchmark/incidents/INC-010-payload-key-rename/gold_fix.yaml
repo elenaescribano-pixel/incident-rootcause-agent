@@ -1,0 +1,3 @@
+- file: billing/mapper.py
+  old: "payload[\"amount\"]"
+  new: "payload[\"amount_cents\"]"

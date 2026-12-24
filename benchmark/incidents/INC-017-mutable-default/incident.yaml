@@ -1,0 +1,17 @@
+id: INC-017
+title: Audit log entries contain other users' identifiers
+service: audit-log
+severity: critical
+category: mutable_state
+answerable: true
+issue: |
+  Compliance found audit entries whose tags list dozens of unrelated users, for
+  example a login by bob tagged user:alice, user:carol, user:bob. The list keeps
+  growing until the worker process restarts.
+stacktrace: ""
+ground_truth:
+  file: audit/events.py
+  anchor: "def build_audit_event(action: str, user: str, tags=[]) -> dict:"
+  explanation: >-
+    The `tags` parameter uses a mutable list as its default value. The same list
+    object is shared across calls and accumulates every user ever tagged.

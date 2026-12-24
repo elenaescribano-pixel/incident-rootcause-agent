@@ -1,0 +1,17 @@
+id: INC-003
+title: Free tier tenants can exceed their request quota by one
+service: api-gateway
+severity: low
+category: off_by_one
+answerable: true
+issue: |
+  Billing noticed free tier tenants (limit 5 requests per minute) regularly make 6
+  requests per minute without receiving HTTP 429. The X-RateLimit-Remaining header
+  reaches 0 and the next request still succeeds. Paid tiers show the same pattern.
+stacktrace: ""
+ground_truth:
+  file: gateway/ratelimit.py
+  anchor: "if len(window) > self.limit:"
+  explanation: >-
+    The guard uses a strict greater-than comparison, so a request is admitted when
+    the window already holds exactly `limit` hits, allowing limit + 1 requests.

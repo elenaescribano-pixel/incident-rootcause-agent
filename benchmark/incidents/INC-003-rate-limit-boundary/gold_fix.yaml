@@ -1,0 +1,3 @@
+- file: gateway/ratelimit.py
+  old: "if len(window) > self.limit:"
+  new: "if len(window) >= self.limit:"

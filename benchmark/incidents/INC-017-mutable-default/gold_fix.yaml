@@ -1,0 +1,10 @@
+- file: audit/events.py
+  old: |2
+    def build_audit_event(action: str, user: str, tags=[]) -> dict:
+        """Build an audit record. Extra tags are optional."""
+        tags.append(f"user:{user}")
+  new: |2
+    def build_audit_event(action: str, user: str, tags: list | None = None) -> dict:
+        """Build an audit record. Extra tags are optional."""
+        tags = list(tags) if tags is not None else []
+        tags.append(f"user:{user}")

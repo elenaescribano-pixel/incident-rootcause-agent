@@ -1,0 +1,17 @@
+id: INC-001
+title: Product listing returns one item fewer than the requested page size
+service: catalog-api
+severity: medium
+category: off_by_one
+answerable: true
+issue: |
+  Mobile team report: GET /products?page=1&size=20 returns 19 products. Every page
+  is one short and some SKUs never appear in the app at all, even when paging
+  through to the end. No errors in the logs. Started after the pagination refactor.
+stacktrace: ""
+ground_truth:
+  file: catalog/pagination.py
+  anchor: "items[start:end - 1]"
+  explanation: >-
+    The slice upper bound subtracts one from an already exclusive end index, so
+    every page drops its last element.

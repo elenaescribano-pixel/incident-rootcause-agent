@@ -1,0 +1,3 @@
+- file: catalog/pagination.py
+  old: "items[start:end - 1]"
+  new: "items[start:end]"

@@ -1,0 +1,3 @@
+- file: flags/store.py
+  old: "    FLAG_STORE.setdefault(tenant_id, {})[flag] = value\n"
+  new: "    FLAG_STORE.setdefault(tenant_id, {})[flag] = value\n    get_feature_flags.cache_clear()\n"

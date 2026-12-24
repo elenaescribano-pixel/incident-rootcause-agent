@@ -1,0 +1,19 @@
+- file: wallet/account.py
+  old: "        self.audit_log: list[int] = []\n"
+  new: "        self.audit_log: list[int] = []\n        self._lock = asyncio.Lock()\n"
+- file: wallet/account.py
+  old: |2
+            current = self.balance
+            if current < amount:
+                raise InsufficientFunds(f"balance {current} < {amount}")
+            await self._record_audit(amount)
+            self.balance = current - amount
+            return self.balance
+  new: |2
+            async with self._lock:
+                current = self.balance
+                if current < amount:
+                    raise InsufficientFunds(f"balance {current} < {amount}")
+                await self._record_audit(amount)
+                self.balance = current - amount
+                return self.balance

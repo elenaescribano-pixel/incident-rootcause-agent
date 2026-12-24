@@ -1,0 +1,8 @@
+- file: helpdesk/store.py
+  old: |2
+        cur = conn.execute("INSERT INTO tickets (title) VALUES (?)", (title,))
+        return cur.lastrowid
+  new: |2
+        cur = conn.execute("INSERT INTO tickets (title) VALUES (?)", (title,))
+        conn.commit()
+        return cur.lastrowid

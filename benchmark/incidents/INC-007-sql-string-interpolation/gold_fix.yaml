@@ -1,0 +1,7 @@
+- file: reports/queries.py
+  old: |2
+            f"SELECT name FROM customers WHERE city = '{city}' ORDER BY name"
+        ).fetchall()
+  new: |2
+            "SELECT name FROM customers WHERE city = ? ORDER BY name", (city,)
+        ).fetchall()

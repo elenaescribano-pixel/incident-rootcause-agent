@@ -1,0 +1,22 @@
+id: INC-018
+title: Every authenticated request fails after identity provider upgrade
+service: auth-gateway
+severity: critical
+category: timezone
+answerable: true
+issue: |
+  The identity provider now returns token expiry timestamps with an explicit UTC
+  offset. Since then every authenticated request returns 500.
+stacktrace: |
+  Traceback (most recent call last):
+    File "auth/middleware.py", line 18, in __call__
+      if is_token_expired(token):
+    File "auth/tokens.py", line 19, in is_token_expired
+      return datetime.now() >= token.expires_at
+  TypeError: can't compare offset-naive and offset-aware datetimes
+ground_truth:
+  file: auth/tokens.py
+  anchor: "return datetime.now() >= token.expires_at"
+  explanation: >-
+    datetime.now() returns a naive local time that cannot be compared with the
+    timezone-aware expiry. Use datetime.now(timezone.utc).

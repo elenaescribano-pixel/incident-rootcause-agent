@@ -1,0 +1,23 @@
+id: INC-005
+title: Display name endpoint returns 500 for every user
+service: profile-api
+severity: high
+category: async_concurrency
+answerable: true
+issue: |
+  After migrating the user repository to async, GET /users/{id}/display-name returns
+  500 for every request. Sentry also shows "coroutine 'fetch_user' was never awaited".
+stacktrace: |
+  Traceback (most recent call last):
+    File "app/routes.py", line 31, in display_name
+      return await get_display_name(db, user_id)
+    File "users/service.py", line 8, in get_display_name
+      return f"{user.first_name} {user.last_name}"
+  AttributeError: 'coroutine' object has no attribute 'first_name'
+  RuntimeWarning: coroutine 'fetch_user' was never awaited
+ground_truth:
+  file: users/service.py
+  anchor: "user = fetch_user(db, user_id)"
+  explanation: >-
+    fetch_user is a coroutine function but is called without await, so `user` is a
+    coroutine object rather than a User.
