@@ -99,7 +99,13 @@ class Workspace:
             shutil.copy(src, dest / f"{prefix}{src.name.removeprefix('test_')}")
 
     def run_pytest(self, target: str = "tests", timeout: int = 60) -> PytestResult:
-        env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
+        # pytest stops truncating assertion output when it sees CI variables; drop them so
+        # the agent observes the same text on a laptop and on a CI runner.
+        env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith("PYTEST_") and k not in {"CI", "BUILD_NUMBER"}
+        }
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         cmd = [
             sys.executable,
