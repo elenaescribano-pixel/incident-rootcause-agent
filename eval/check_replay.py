@@ -3,6 +3,7 @@ committed replay file (ignoring timings). Fails if behaviour drifted."""
 
 from __future__ import annotations
 
+import difflib
 import json
 import sys
 
@@ -30,6 +31,10 @@ def main() -> int:
         for ra, rb in zip(a["runs"], b["runs"], strict=True):
             if ra != rb:
                 print(f"drift in {ra['incident']['id']}")
+                old = json.dumps(ra, indent=1).splitlines()
+                new = json.dumps(rb, indent=1).splitlines()
+                for line in list(difflib.unified_diff(old, new, lineterm="", n=0))[2:8]:
+                    print("   ", line[:400])
         print("metrics committed:", a["metrics"], "\nmetrics fresh:    ", b["metrics"])
         return 1
     print("Replay traces match a fresh deterministic run.")
