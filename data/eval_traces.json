@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T11:33:11+00:00",
+    "generated_at": "2026-12-24T16:17:22+00:00",
     "policy": "heuristic-baseline",
     "model": null,
     "answer_threshold": 0.5,
@@ -87,7 +87,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_first_page_has_requested_size\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n______________________ test_first_page_has_requested_size ______________________\\ntests/test_repro.py:6: in test_first_page_has_requested_size\\n    assert len(page.items) == 20\\nE   AssertionError: assert 19 == 20\\nE    +  where 19 = len([{'sku': 'SKU-0001', 'price_cents': 101}, {'sku': 'SKU-0002', 'price_cents': 102}, {'sku': 'SKU-0003', 'price_cents': ...'SKU-0004', 'price_cents': 104}, {'sku': 'SKU-0005', 'price_cents': 105}, {'sku': 'SKU-0006', 'price_cents': 106}, ...])\\nE    +    where [{'sku': 'SKU-0001', 'price_cents': 101}, {'sku': 'SKU-0002', 'price_cents': 102}, {'sku': 'SKU-0003', 'price_cents': ...'SKU-0004', 'price_cents': 104}, {'sku': 'SKU-0005', 'price_cents': 105}, {'sku': 'SKU-0006', 'price_cents': 106}, ...] = Page(items=[{'sku': 'SKU-0001', 'price_cents': 101}, {'sku': 'SKU-0002', 'price_cents': 102}, {'sku': 'SKU-0003', 'pri...s': 117}, {'sku': 'SKU-0018', 'price_cents': 118}, {'sku': 'SKU-0019', 'price_cents': 119}], page=1, size=20, total=95).items\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_first_page_has_requested_size - AssertionErr...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 702,
+            "duration_ms": 731,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -171,7 +171,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/catalog/pagination.py\\n+++ b/catalog/pagination.py\\n@@ -22,3 +22,3 @@\\n     start = (page - 1) * size\\n     end = start + size\\n-    return Page(items=items[start:end - 1], page=page, size=size, total=len(items))\\n+    return Page(items=items[start:end], page=page, size=size, total=len(items))\\n\"\n}",
             "ok": true,
-            "duration_ms": 655,
+            "duration_ms": 643,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -316,7 +316,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_export_sends_every_row\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_________________________ test_export_sends_every_row __________________________\\ntests/test_repro.py:7: in test_export_sends_every_row\\n    assert run_export(rows, uploader) == 101\\nE   AssertionError: assert 100 == 101\\nE    +  where 100 = run_export([{'id': 0}, {'id': 1}, {'id': 2}, {'id': 3}, {'id': 4}, {'id': 5}, ...], <jobs.export.Uploader object>)\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_export_sends_every_row - AssertionError: ass...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 699,
+            "duration_ms": 681,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -400,7 +400,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/jobs/batcher.py\\n+++ b/jobs/batcher.py\\n@@ -6,5 +6,5 @@\\n         raise ValueError(\\\"size must be positive\\\")\\n     batches = []\\n-    for i in range(0, len(rows) - 1, size):\\n+    for i in range(0, len(rows), size):\\n         batches.append(rows[i:i + size])\\n     return batches\\n\"\n}",
             "ok": true,
-            "duration_ms": 801,
+            "duration_ms": 645,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -545,7 +545,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_free_tier_allows_exactly_limit_requests\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_________________ test_free_tier_allows_exactly_limit_requests _________________\\ntests/test_repro.py:7: in test_free_tier_allows_exactly_limit_requests\\n    assert results == [True] * 5 + [False]\\nE   assert [True, True, ...e, True, True] == [True, True, ..., True, False]\\nE     \\nE     At index 5 diff: True != False\\nE     Use -v to get more diff\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_free_tier_allows_exactly_limit_requests - as...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 677,
+            "duration_ms": 671,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -724,7 +724,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_concurrent_payouts_debit_every_amount\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n__________________ test_concurrent_payouts_debit_every_amount __________________\\ntests/test_repro.py:10: in test_concurrent_payouts_debit_every_amount\\n    assert wallet.balance == 0\\nE   assert 90 == 0\\nE    +  where 90 = <wallet.account.Wallet object>.balance\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_concurrent_payouts_debit_every_amount - asse...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 680,
+            "duration_ms": 666,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -922,9 +922,9 @@
             "thought": "Run the visible test suite to check whether the reported behaviour reproduces.",
             "tool": "run_pytest",
             "args": {},
-            "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_display_name\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n______________________________ test_display_name _______________________________\\ntests/test_repro.py:9: in test_display_name\\n    assert asyncio.run(get_display_name(db, 1)) == \\\"Ada Lovelace\\\"\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:194: in run\\n    return runner.run(main)\\n           ^^^^^^^^^^^^^^^^\\n/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run\\n    return self._loop.run_until_complete(task)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:687: in run_until_complete\\n    return future.result()\\n           ^^^^^^^^^^^^^^^\\nusers/service.py:8: in get_display_name\\n    return f\\\"{user.first_name} {user.last_name}\\\"\\n              ^^^^^^^^^^^^^^^\\nE   AttributeError: 'coroutine' object has no attribute 'first_name'\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_display_name - AttributeError: 'coroutine' o...\\n1 failed\\nsys:1: RuntimeWarning: coroutine 'fetch_user' was never awaited\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
+            "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_display_name\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n______________________________ test_display_name _______________________________\\ntests/test_repro.py:9: in test_display_name\\n    assert asyncio.run(get_display_name(db, 1)) == \\\"Ada Lovelace\\\"\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n<lib>/asyncio/runners.py: in run\\n    return runner.run(main)\\n           ^^^^^^^^^^^^^^^^\\n<lib>/asyncio/runners.py: in run\\n    return self._loop.run_until_complete(task)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n<lib>/asyncio/base_events.py: in run_until_complete\\n    return future.result()\\n           ^^^^^^^^^^^^^^^\\nusers/service.py:8: in get_display_name\\n    return f\\\"{user.first_name} {user.last_name}\\\"\\n              ^^^^^^^^^^^^^^^\\nE   AttributeError: 'coroutine' object has no attribute 'first_name'\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_display_name - AttributeError: 'coroutine' o...\\n1 failed\\nsys:1: RuntimeWarning: coroutine 'fetch_user' was never awaited\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 690,
+            "duration_ms": 684,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1008,7 +1008,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/users/service.py\\n+++ b/users/service.py\\n@@ -5,5 +5,5 @@\\n \\n async def get_display_name(db: FakeDB, user_id: int) -> str:\\n-    user = fetch_user(db, user_id)\\n+    user = await fetch_user(db, user_id)\\n     return f\\\"{user.first_name} {user.last_name}\\\"\\n \\n\"\n}",
             "ok": true,
-            "duration_ms": 653,
+            "duration_ms": 646,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1156,7 +1156,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_receipt_sent_when_order_placed\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_____________________ test_receipt_sent_when_order_placed ______________________\\ntests/test_repro.py:13: in test_receipt_sent_when_order_placed\\n    assert asyncio.run(scenario()) == [\\\"ord-1\\\"]\\nE   AssertionError: assert [] == ['ord-1']\\nE     \\nE     Right contains one more item: 'ord-1'\\nE     Use -v to get more diff\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_receipt_sent_when_order_placed - AssertionEr...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 685,
+            "duration_ms": 687,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1223,7 +1223,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/orders/checkout.py\\n+++ b/orders/checkout.py\\n@@ -18,4 +18,4 @@\\n         raise ValueError(\\\"order has no items\\\")\\n     store.orders.append(order)\\n-    asyncio.create_task(store.send_receipt(order))\\n+    await store.send_receipt(order)\\n     return order[\\\"id\\\"]\\n\"\n}",
             "ok": true,
-            "duration_ms": 659,
+            "duration_ms": 999,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1365,7 +1365,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_city_with_apostrophe\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n__________________________ test_city_with_apostrophe ___________________________\\ntests/test_repro.py:8: in test_city_with_apostrophe\\n    assert customers_by_city(conn, \\\"L'Hospitalet\\\") == [\\\"Marta\\\"]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nreports/queries.py:7: in customers_by_city\\n    rows = conn.execute(\\nE   sqlite3.OperationalError: near \\\"Hospitalet\\\": syntax error\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_city_with_apostrophe - sqlite3.OperationalEr...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 669,
+            "duration_ms": 819,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1449,7 +1449,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/reports/queries.py\\n+++ b/reports/queries.py\\n@@ -6,5 +6,5 @@\\n def customers_by_city(conn: sqlite3.Connection, city: str) -> list[str]:\\n     rows = conn.execute(\\n-        f\\\"SELECT name FROM customers WHERE city = '{city}' ORDER BY name\\\"\\n+        \\\"SELECT name FROM customers WHERE city = ? ORDER BY name\\\", (city,)\\n     ).fetchall()\\n     return [r[0] for r in rows]\\n\"\n}",
             "ok": true,
-            "duration_ms": 647,
+            "duration_ms": 781,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1597,7 +1597,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_last_day_of_month_included\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_______________________ test_last_day_of_month_included ________________________\\ntests/test_repro.py:10: in test_last_day_of_month_included\\n    assert revenue_between(conn, \\\"2026-03-01\\\", \\\"2026-03-31\\\") == 1500\\nE   AssertionError: assert 1000 == 1500\\nE    +  where 1000 = revenue_between(<sqlite3.Connection object>, '2026-03-01', '2026-03-31')\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_last_day_of_month_included - AssertionError:...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 665,
+            "duration_ms": 687,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1844,7 +1844,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/helpdesk/store.py\\n+++ b/helpdesk/store.py\\n@@ -15,4 +15,5 @@\\n def create_ticket(conn: sqlite3.Connection, title: str) -> int:\\n     cur = conn.execute(\\\"INSERT INTO tickets (title) VALUES (?)\\\", (title,))\\n+    conn.commit()\\n     return cur.lastrowid\\n \\n\"\n}",
             "ok": true,
-            "duration_ms": 656,
+            "duration_ms": 660,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -1988,7 +1988,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_get_invoice\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_______________________________ test_get_invoice _______________________________\\ntests/test_repro.py:5: in test_get_invoice\\n    inv = get_invoice(\\\"inv-1\\\")\\n          ^^^^^^^^^^^^^^^^^^^^\\nbilling/service.py:6: in get_invoice\\n    return to_invoice(fetch_invoice_payload(invoice_id))\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nbilling/mapper.py:17: in to_invoice\\n    amount=payload[\\\"amount\\\"] / 100,\\n           ^^^^^^^^^^^^^^^^^\\nE   KeyError: 'amount'\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_get_invoice - KeyError: 'amount'\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 666,
+            "duration_ms": 668,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2089,7 +2089,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/billing/mapper.py\\n+++ b/billing/mapper.py\\n@@ -15,5 +15,5 @@\\n     return Invoice(\\n         id=payload[\\\"invoice_id\\\"],\\n-        amount=payload[\\\"amount\\\"] / 100,\\n+        amount=payload[\\\"amount_cents\\\"] / 100,\\n         currency=payload[\\\"currency\\\"],\\n         email=payload[\\\"customer_email\\\"],\\n\"\n}",
             "ok": true,
-            "duration_ms": 648,
+            "duration_ms": 656,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2237,7 +2237,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_login_lookup\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n______________________________ test_login_lookup _______________________________\\ntests/test_repro.py:8: in test_login_lookup\\n    assert find_user_by_email(conn, \\\"Ana@Example.com\\\")[\\\"display_name\\\"] == \\\"Ana\\\"\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\naccounts/lookup.py:7: in find_user_by_email\\n    row = conn.execute(\\nE   sqlite3.OperationalError: no such column: email_address\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_login_lookup - sqlite3.OperationalError: no ...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 665,
+            "duration_ms": 684,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2321,7 +2321,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/accounts/lookup.py\\n+++ b/accounts/lookup.py\\n@@ -6,5 +6,5 @@\\n def find_user_by_email(conn: sqlite3.Connection, email: str) -> dict | None:\\n     row = conn.execute(\\n-        \\\"SELECT id, display_name FROM users WHERE email_address = ?\\\", (email.lower(),)\\n+        \\\"SELECT id, display_name FROM users WHERE email = ?\\\", (email.lower(),)\\n     ).fetchone()\\n     return None if row is None else {\\\"id\\\": row[0], \\\"display_name\\\": row[1]}\\n\"\n}",
             "ok": true,
-            "duration_ms": 669,
+            "duration_ms": 677,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2468,7 +2468,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_toggle_takes_effect_immediately\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_____________________ test_toggle_takes_effect_immediately _____________________\\ntests/test_repro.py:7: in test_toggle_takes_effect_immediately\\n    assert is_enabled(\\\"acme\\\", \\\"new_checkout\\\") is True\\nE   AssertionError: assert False is True\\nE    +  where False = is_enabled('acme', 'new_checkout')\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_toggle_takes_effect_immediately - AssertionE...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 778,
+            "duration_ms": 867,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2649,7 +2649,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_production_origin_allowed\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n________________________ test_production_origin_allowed ________________________\\ntests/test_repro.py:9: in test_production_origin_allowed\\n    assert resp.headers.get(\\\"access-control-allow-origin\\\") == \\\"https://app.example.com\\\"\\nE   AssertionError: assert None == 'https://app.example.com'\\nE    +  where None = get('access-control-allow-origin')\\nE    +    where get = Headers({'content-length': '15', 'content-type': 'application/json', 'vary': 'Origin'}).get\\nE    +      where Headers({'content-length': '15', 'content-type': 'application/json', 'vary': 'Origin'}) = <Response [200 OK]>.headers\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_production_origin_allowed - AssertionError: ...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 1400,
+            "duration_ms": 1651,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2733,7 +2733,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/web/settings.py\\n+++ b/web/settings.py\\n@@ -2,5 +2,5 @@\\n \\n CORS_ORIGINS = [\\n-    \\\"https://app.example.com/\\\",\\n+    \\\"https://app.example.com\\\",\\n     \\\"http://localhost:5173\\\",\\n ]\\n\"\n}",
             "ok": true,
-            "duration_ms": 1283,
+            "duration_ms": 2321,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -2877,7 +2877,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_preflight_for_bearer_token_request\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n___________________ test_preflight_for_bearer_token_request ____________________\\ntests/test_repro.py:16: in test_preflight_for_bearer_token_request\\n    assert resp.status_code == 200\\nE   assert 400 == 200\\nE    +  where 400 = <Response [400 Bad Request]>.status_code\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_preflight_for_bearer_token_request - assert ...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 1308,
+            "duration_ms": 2861,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3056,7 +3056,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_staging_does_not_send_when_disabled\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n___________________ test_staging_does_not_send_when_disabled ___________________\\ntests/test_repro.py:7: in test_staging_does_not_send_when_disabled\\n    assert deliver(outbox, \\\"hello\\\") is False\\nE   AssertionError: assert True is False\\nE    +  where True = deliver(['hello'], 'hello')\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_staging_does_not_send_when_disabled - Assert...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 675,
+            "duration_ms": 690,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3140,7 +3140,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/notify/settings.py\\n+++ b/notify/settings.py\\n@@ -15,5 +15,5 @@\\n     return Settings(\\n         smtp_host=os.getenv(\\\"SMTP_HOST\\\", \\\"localhost\\\"),\\n-        send_emails=os.getenv(\\\"SEND_EMAILS\\\", False),\\n+        send_emails=os.getenv(\\\"SEND_EMAILS\\\", \\\"false\\\").strip().lower() in {\\\"1\\\", \\\"true\\\", \\\"yes\\\", \\\"on\\\"},\\n         batch_size=int(os.getenv(\\\"BATCH_SIZE\\\", \\\"100\\\")),\\n     )\\n\"\n}",
             "ok": true,
-            "duration_ms": 672,
+            "duration_ms": 663,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3286,7 +3286,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_timeout_is_five_seconds\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_________________________ test_timeout_is_five_seconds _________________________\\ntests/test_repro.py:8: in test_timeout_is_five_seconds\\n    assert transport.calls[0][\\\"timeout\\\"] == 5.0\\nE   assert 5000 == 5.0\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_timeout_is_five_seconds - assert 5000 == 5.0\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 671,
+            "duration_ms": 682,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3486,7 +3486,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_events_do_not_share_tags\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n________________________ test_events_do_not_share_tags _________________________\\ntests/test_repro.py:7: in test_events_do_not_share_tags\\n    assert event[\\\"tags\\\"] == [\\\"user:bob\\\"]\\nE   AssertionError: assert ['user:alice', 'user:bob'] == ['user:bob']\\nE     \\nE     At index 0 diff: 'user:alice' != 'user:bob'\\nE     Left contains one more item: 'user:bob'\\nE     Use -v to get more diff\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_events_do_not_share_tags - AssertionError: a...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 672,
+            "duration_ms": 679,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3553,7 +3553,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/audit/events.py\\n+++ b/audit/events.py\\n@@ -4,6 +4,8 @@\\n \\n \\n-def build_audit_event(action: str, user: str, tags=[]) -> dict:\\n+def build_audit_event(action: str, user: str, tags=None) -> dict:\\n     \\\"\\\"\\\"Build an audit record. Extra tags are optional.\\\"\\\"\\\"\\n+    if tags is None:\\n+        tags = []\\n     tags.append(f\\\"user:{user}\\\")\\n     return {\\\"action\\\": action, \\\"tags\\\": tags, \\\"day\\\": date.today().isoformat()}\\n\"\n}",
             "ok": true,
-            "duration_ms": 661,
+            "duration_ms": 655,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3696,7 +3696,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 1,\n \"passed\": 0,\n \"failed\": 1,\n \"errors\": 0,\n \"failing_tests\": [\n  \"tests/test_repro.py::test_future_token_not_expired\"\n ],\n \"output\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n________________________ test_future_token_not_expired _________________________\\ntests/test_repro.py:6: in test_future_token_not_expired\\n    assert is_token_expired(token) is False\\n           ^^^^^^^^^^^^^^^^^^^^^^^\\nauth/tokens.py:19: in is_token_expired\\n    return datetime.now() >= token.expires_at\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nE   TypeError: can't compare offset-naive and offset-aware datetimes\\n=========================== short test summary info ============================\\nFAILED tests/test_repro.py::test_future_token_not_expired - TypeError: can't ...\\n1 failed\\n\",\n \"timed_out\": false,\n \"ok\": false,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 872,
+            "duration_ms": 675,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3768,7 +3768,7 @@
             },
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 1,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \".                                                                        [100%]\\n1 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false,\n \"diff\": \"--- a/auth/tokens.py\\n+++ b/auth/tokens.py\\n@@ -2,5 +2,5 @@\\n \\n from dataclasses import dataclass\\n-from datetime import datetime, timedelta\\n+from datetime import datetime, timedelta, timezone\\n \\n \\n@@ -17,5 +17,5 @@\\n \\n def is_token_expired(token: Token) -> bool:\\n-    return datetime.now() >= token.expires_at\\n+    return datetime.now(timezone.utc) >= token.expires_at\\n \\n \\n\"\n}",
             "ok": true,
-            "duration_ms": 731,
+            "duration_ms": 657,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -3916,7 +3916,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 3,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \"...                                                                      [100%]\\n3 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 1021,
+            "duration_ms": 678,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0
@@ -4086,7 +4086,7 @@
             "args": {},
             "observation": "{\n \"exit_code\": 0,\n \"passed\": 3,\n \"failed\": 0,\n \"errors\": 0,\n \"failing_tests\": [],\n \"output\": \"...                                                                      [100%]\\n3 passed\\n\",\n \"timed_out\": false,\n \"ok\": true,\n \"cached\": false\n}",
             "ok": true,
-            "duration_ms": 670,
+            "duration_ms": 667,
             "input_tokens": 0,
             "output_tokens": 0,
             "cost_usd": 0.0

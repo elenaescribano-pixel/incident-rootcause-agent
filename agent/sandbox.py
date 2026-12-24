@@ -48,6 +48,10 @@ def _parse(output: str, exit_code: int) -> PytestResult:
     # Strip timings and object addresses so replay traces are byte-for-byte reproducible.
     output = re.sub(r" in \d+(?:\.\d+)?s\b", "", output)
     output = re.sub(r" at 0x[0-9a-f]+>", ">", output)
+    # Frames inside the interpreter or installed packages differ by OS and patch release.
+    output = re.sub(
+        r"^\S*/python3\.\d+/(?:site-packages/)?(\S+?):\d+: in ", r"<lib>/\1: in ", output, flags=re.M
+    )
     res.failing_tests = re.findall(r"^(?:FAILED|ERROR) (\S+)", output, flags=re.M)
     if len(output) > MAX_OUTPUT_CHARS:
         output = output[:1500] + "\n...[truncated]...\n" + output[-2400:]
@@ -106,6 +110,8 @@ class Workspace:
             "--tb=short",
             "-p",
             "no:cacheprovider",
+            "-p",
+            "no:warnings",
             "-rfE",
             "--color=no",
         ]
