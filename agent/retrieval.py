@@ -14,10 +14,53 @@ from collections import Counter
 from dataclasses import dataclass
 
 STOPWORDS = {
-    "the", "a", "an", "and", "or", "is", "are", "to", "of", "in", "on", "for", "it", "we",
-    "with", "this", "that", "be", "as", "at", "by", "from", "after", "since", "but", "not",
-    "self", "return", "def", "import", "none", "true", "false", "our", "every", "all",
-    "was", "were", "has", "have", "into", "when", "then", "than", "only", "one", "same",
+    "the",
+    "a",
+    "an",
+    "and",
+    "or",
+    "is",
+    "are",
+    "to",
+    "of",
+    "in",
+    "on",
+    "for",
+    "it",
+    "we",
+    "with",
+    "this",
+    "that",
+    "be",
+    "as",
+    "at",
+    "by",
+    "from",
+    "after",
+    "since",
+    "but",
+    "not",
+    "self",
+    "return",
+    "def",
+    "import",
+    "none",
+    "true",
+    "false",
+    "our",
+    "every",
+    "all",
+    "was",
+    "were",
+    "has",
+    "have",
+    "into",
+    "when",
+    "then",
+    "than",
+    "only",
+    "one",
+    "same",
 }
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 
@@ -53,7 +96,7 @@ def chunk_file(name: str, text: str) -> list[Chunk]:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             start = min([d.lineno for d in node.decorator_list] + [node.lineno])
             end = node.end_lineno or node.lineno
-            chunks.append(Chunk(name, start, end, node.name, "\n".join(lines[start - 1:end])))
+            chunks.append(Chunk(name, start, end, node.name, "\n".join(lines[start - 1 : end])))
             covered.update(range(start, end + 1))
     rest = [i for i in range(1, len(lines) + 1) if i not in covered and lines[i - 1].strip()]
     if rest:

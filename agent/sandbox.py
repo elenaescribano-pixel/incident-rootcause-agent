@@ -94,11 +94,22 @@ class Workspace:
     def run_pytest(self, target: str = "tests", timeout: int = 60) -> PytestResult:
         env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
         env["PYTHONDONTWRITEBYTECODE"] = "1"
-        cmd = [sys.executable, "-m", "pytest", target, "-q", "--tb=short",
-               "-p", "no:cacheprovider", "-rfE", "--color=no"]
+        cmd = [
+            sys.executable,
+            "-m",
+            "pytest",
+            target,
+            "-q",
+            "--tb=short",
+            "-p",
+            "no:cacheprovider",
+            "-rfE",
+            "--color=no",
+        ]
         try:
-            proc = subprocess.run(cmd, cwd=self.root, env=env, capture_output=True,
-                                  text=True, timeout=timeout)
+            proc = subprocess.run(
+                cmd, cwd=self.root, env=env, capture_output=True, text=True, timeout=timeout
+            )
         except subprocess.TimeoutExpired as exc:
             out = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
             return PytestResult(exit_code=-1, output=out + "\n[timeout]", timed_out=True)
