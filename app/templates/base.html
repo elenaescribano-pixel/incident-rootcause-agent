@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ settings.app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="dot"></span>Root-Cause Agent</a>
+    <nav>
+      <a href="/">Incidents</a>
+      <a href="/about">Method</a>
+      <a href="/docs">API</a>
+      <span class="mode mode-{{ settings.mode }}">{{ settings.mode }} mode</span>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Benchmark of 20 Python backend incidents. Traces are served from <code>data/eval_traces.json</code>.</footer>
+</body>
+</html>

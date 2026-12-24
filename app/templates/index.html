@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Automated incident root-cause analysis</h1>
+  <p>An agent that plans, inspects code, forms hypotheses and verifies a minimal patch against
+  the tests, or says <em>insufficient evidence</em> when it cannot. Every number below is
+  computed from the stored traces{% if policy %} (policy: <code>{{ policy }}</code>){% endif %}.</p>
+</section>
+
+<section class="cards">
+  {% for key, label, kind in cards %}
+  <div class="card">
+    <div class="card-label">{{ label }}</div>
+    <div class="card-value">{{ metrics[key] | fmt(kind) }}</div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="subcards">
+  <span>Coverage <b>{{ metrics.coverage | fmt('pct') }}</b></span>
+  <span>Selective accuracy <b>{{ metrics.selective_accuracy | fmt('pct') }}</b></span>
+  <span>Hallucinated fixes <b>{{ metrics.hallucinated_fix_rate | fmt('pct') }}</b></span>
+  <span>False refusals <b>{{ metrics.false_refusal_rate | fmt('pct') }}</b></span>
+  <span>Retrieval hit@3 <b>{{ metrics.retrieval_hit_at_3 | fmt('pct') }}</b></span>
+  <span>Retrieval P@3 <b>{{ metrics.retrieval_precision_at_3 | fmt('pct') }}</b></span>
+  <span>Brier <b>{{ metrics.brier }}</b></span>
+</section>
+
+<section>
+  <div class="table-head">
+    <h2>Incidents</h2>
+    <input id="filter" type="search" placeholder="Filter by id, title or category" aria-label="Filter incidents">
+  </div>
+  <table class="incidents" id="incidents">
+    <thead>
+      <tr><th>ID</th><th>Incident</th><th>Category</th><th>Outcome</th><th>Hidden tests</th><th>Confidence</th><th>Steps</th></tr>
+    </thead>
+    <tbody>
+    {% for i in incidents %}
+      <tr>
+        <td class="mono"><a href="/incidents/{{ i.id }}">{{ i.id }}</a></td>
+        <td><a href="/incidents/{{ i.id }}">{{ i.title }}</a><div class="muted small">{{ i.service }} &middot; {{ i.severity }}</div></td>
+        <td><span class="tag">{{ i.category | replace('_', ' ') }}</span></td>
+        <td>
+          {% if i.status == 'diagnosed' %}
+            <span class="pill {{ 'good' if i.rca_correct else 'bad' }}">{{ 'diagnosed' if i.rca_correct else 'wrong diagnosis' }}</span>
+          {% else %}
+            <span class="pill {{ 'good' if i.decision_correct else 'warn' }}">{{ 'correct refusal' if i.decision_correct else 'refused' }}</span>
+          {% endif %}
+        </td>
+        <td>{% if i.status == 'diagnosed' %}<span class="pill {{ 'good' if i.patch_pass else 'bad' }}">{{ 'pass' if i.patch_pass else 'fail' }}</span>{% else %}<span class="muted">n/a</span>{% endif %}</td>
+        <td class="mono">{{ '%.2f' | format(i.confidence) if i.confidence is not none else 'n/a' }}</td>
+        <td class="mono">{{ i.steps }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<script>
+  const f = document.getElementById('filter');
+  f.addEventListener('input', () => {
+    const q = f.value.toLowerCase();
+    document.querySelectorAll('#incidents tbody tr').forEach(r => {
+      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+</script>
+{% endblock %}

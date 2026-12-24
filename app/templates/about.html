@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Method | {{ settings.app_name }}{% endblock %}
+{% block content %}
+<section class="panel prose">
+  <h1>Method</h1>
+  <h2>Agent loop</h2>
+  <p><b>Plan</b> the investigation from the issue report and stack trace. <b>Inspect</b> with four
+  structured tools: <code>list_files</code>, <code>search_code</code> (BM25 over function-level
+  chunks), <code>read_slice</code> and <code>run_pytest</code>. <b>Hypothesize</b> a root cause and a
+  minimal patch. <b>Verify</b> the patch in a sandbox copy of the repository.</p>
+  <h2>Calibration gate</h2>
+  <p>Before a report is emitted, the loop independently re-runs the visible tests with and without
+  the patch. Without a failing reproduction confidence is capped at 0.30; if the patch does not fix
+  the tests it is capped at 0.20. Below 0.50 the agent reports <em>insufficient evidence</em> and
+  ships no patch.</p>
+  <h2>Scoring</h2>
+  <ul>
+    <li><b>Root-Cause Accuracy</b>: right file and lines within two lines of the ground truth.</li>
+    <li><b>Patch Pass@1</b>: the single submitted unified diff applies and passes hidden tests the agent never saw.</li>
+    <li><b>Refusal Calibration</b>: mean of refusal recall on unanswerable incidents and selective accuracy on answered ones. Refusing everything or answering everything both score 0.5 or less.</li>
+    <li><b>Avg Steps / Avg Cost</b>: tool calls per incident and API spend (zero for the deterministic baseline).</li>
+  </ul>
+  <h2>Modes</h2>
+  <p><b>Replay</b> serves committed traces, so no API key is needed. <b>Live</b> (<code>RCA_MODE=live</code>)
+  runs the LLM policy through the same loop and stores new traces.</p>
+</section>
+{% endblock %}

@@ -45,6 +45,9 @@ def _parse(output: str, exit_code: int) -> PytestResult:
             res.failed = int(n)
         else:
             res.errors = int(n)
+    # Strip timings and object addresses so replay traces are byte-for-byte reproducible.
+    output = re.sub(r" in \d+(?:\.\d+)?s\b", "", output)
+    output = re.sub(r" at 0x[0-9a-f]+>", ">", output)
     res.failing_tests = re.findall(r"^(?:FAILED|ERROR) (\S+)", output, flags=re.M)
     if len(output) > MAX_OUTPUT_CHARS:
         output = output[:1500] + "\n...[truncated]...\n" + output[-2400:]

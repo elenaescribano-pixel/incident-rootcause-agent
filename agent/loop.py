@@ -97,7 +97,8 @@ def _gate(incident_id: str, p: Proposal, tools: Toolbox, steps: list[TraceStep])
     baseline = tools.run_pytest()
     reproduced = not baseline["ok"]
     if p.status != "diagnosed" or not p.edits:
-        conf, reasons = calibrate(p.confidence, reproduced=reproduced, fixed=False, applied=False)
+        reasons = [] if reproduced else ["no failing test reproduces the reported behaviour"]
+        conf = min(p.confidence, 0.30 if not reproduced else 1.0)
         steps.append(
             TraceStep(
                 index=len(steps) + 1,

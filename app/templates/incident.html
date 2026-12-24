@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}{{ incident.id }} | {{ settings.app_name }}{% endblock %}
+{% block content %}
+{% set rep = run.report if run else None %}
+{% set ev = run.evaluation if run else {} %}
+<nav class="crumbs">
+  <a href="/">All incidents</a>
+  <span class="spacer"></span>
+  {% if prev_id %}<a href="/incidents/{{ prev_id }}">&larr; {{ prev_id }}</a>{% endif %}
+  {% if next_id %}<a href="/incidents/{{ next_id }}">{{ next_id }} &rarr;</a>{% endif %}
+</nav>
+
+<section class="incident-head">
+  <div class="mono muted">{{ incident.id }} &middot; {{ incident.service }} &middot; {{ incident.severity }}</div>
+  <h1>{{ incident.title }}</h1>
+</section>
+
+<div class="grid">
+  <section class="panel">
+    <h2>Issue report</h2>
+    <p class="issue">{{ incident.issue }}</p>
+    {% if incident.stacktrace %}
+      <h3>Stack trace / logs</h3>
+      <pre class="code">{{ incident.stacktrace }}</pre>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Agent report</h2>
+    {% if rep %}
+      <div class="status-row">
+        {% if rep.status == 'diagnosed' %}
+          <span class="pill {{ 'good' if ev.rca_correct else 'bad' }}">diagnosed</span>
+        {% else %}
+          <span class="pill {{ 'good' if ev.decision_correct else 'warn' }}">insufficient evidence</span>
+        {% endif %}
+        <span class="conf">confidence <b>{{ '%.2f' | format(rep.confidence) }}</b></span>
+        <span class="muted small">{{ run.policy }}{% if run.model %} / {{ run.model }}{% endif %}</span>
+      </div>
+      <dl class="facts">
+        {% if rep.suspected_file %}<dt>Suspected location</dt><dd class="mono">{{ rep.suspected_file }}{% if rep.suspected_lines %}:{{ rep.suspected_lines[0] }}{% if rep.suspected_lines[1] != rep.suspected_lines[0] %}-{{ rep.suspected_lines[1] }}{% endif %}{% endif %}</dd>{% endif %}
+        {% if rep.category %}<dt>Category</dt><dd>{{ rep.category | replace('_', ' ') }}</dd>{% endif %}
+        <dt>Root cause</dt><dd>{{ rep.root_cause }}</dd>
+        {% if rep.verification %}
+          <dt>Verification</dt>
+          <dd>Before patch: {{ rep.verification.before }}{% if rep.verification.after %}<br>After patch: {{ rep.verification.after }}{% endif %}</dd>
+        {% endif %}
+        {% if rep.status == 'diagnosed' %}<dt>Hidden tests</dt><dd><span class="pill {{ 'good' if ev.patch_pass else 'bad' }}">{{ ev.hidden_tests }}</span></dd>{% endif %}
+        {% if rep.evidence %}<dt>Evidence</dt><dd><ul>{% for e in rep.evidence %}<li>{{ e }}</li>{% endfor %}</ul></dd>{% endif %}
+        {% if rep.missing_evidence %}<dt>Missing evidence</dt><dd><ul>{% for e in rep.missing_evidence %}<li>{{ e }}</li>{% endfor %}</ul></dd>{% endif %}
+      </dl>
+    {% else %}
+      <p class="muted">No run recorded for this incident.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if diff_lines %}
+<section class="panel">
+  <h2>Proposed patch</h2>
+  <pre class="diff">{% for kind, line in diff_lines %}<span class="d-{{ kind }}">{{ line }}</span>{% endfor %}</pre>
+</section>
+{% endif %}
+
+{% if run %}
+<section class="panel">
+  <div class="table-head">
+    <h2>Execution trace</h2>
+    <div class="legend">{% for p in phases %}<span class="phase ph-{{ p }}">{{ p }}</span>{% endfor %}</div>
+  </div>
+  <ol class="trace">
+    {% for s in run.steps %}
+    <li class="step {{ '' if s.ok else 'step-err' }}">
+      <div class="step-head">
+        <span class="step-n mono">{{ s.index }}</span>
+        <span class="phase ph-{{ s.phase }}">{{ s.phase }}</span>
+        {% if s.tool %}<code class="tool">{{ s.tool }}</code>{% endif %}
+        <span class="muted small step-meta">{{ s.duration_ms }} ms{% if s.input_tokens %} &middot; {{ s.input_tokens + s.output_tokens }} tokens &middot; ${{ '%.4f' | format(s.cost_usd) }}{% endif %}</span>
+      </div>
+      <p class="thought">{{ s.thought }}</p>
+      {% if s.args or s.observation %}
+      <details>
+        <summary>Arguments and observation</summary>
+        {% if s.args %}<pre class="code small">{{ s.args | tojson_pretty }}</pre>{% endif %}
+        {% if s.observation %}<pre class="code small">{{ s.observation }}</pre>{% endif %}
+      </details>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="panel">
+  <details>
+    <summary><b>Reveal ground truth</b> (hidden from the agent)</summary>
+    <dl class="facts">
+      <dt>Category</dt><dd>{{ incident.category | replace('_', ' ') }}</dd>
+      {% if incident.ground_truth.file %}<dt>Location</dt><dd class="mono">{{ incident.ground_truth.file }}:{{ incident.ground_truth.lines[0] }}</dd>{% endif %}
+      <dt>Explanation</dt><dd>{{ incident.ground_truth.explanation }}</dd>
+    </dl>
+  </details>
+</section>
+{% endblock %}
