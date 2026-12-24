@@ -104,9 +104,11 @@ class Workspace:
         env = {
             k: v
             for k, v in os.environ.items()
-            if not k.startswith("PYTEST_") and k not in {"CI", "BUILD_NUMBER"}
+            if not k.startswith("PYTEST_") and k not in {"CI", "GITHUB_ACTIONS", "BUILD_NUMBER"}
         }
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+        # pytest sizes separator lines to the terminal width; pin it so traces match anywhere.
+        env["COLUMNS"] = "80"
         cmd = [
             sys.executable,
             "-m",
